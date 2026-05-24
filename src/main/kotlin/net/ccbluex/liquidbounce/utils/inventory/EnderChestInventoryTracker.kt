@@ -21,6 +21,7 @@ package net.ccbluex.liquidbounce.utils.inventory
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import net.ccbluex.liquidbounce.additions.items
 import net.ccbluex.liquidbounce.api.core.ioScope
 import net.ccbluex.liquidbounce.event.EventListener
 import net.ccbluex.liquidbounce.event.EventManager
@@ -30,7 +31,6 @@ import net.ccbluex.liquidbounce.event.events.PacketEvent
 import net.ccbluex.liquidbounce.event.events.ScreenEvent
 import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.module.MinecraftShortcuts
-import net.ccbluex.liquidbounce.integration.interop.protocol.rest.v1.game.PlayerInventoryData
 import net.ccbluex.liquidbounce.utils.network.isC2SContainerPacket
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.ContainerScreen
@@ -50,7 +50,7 @@ object EnderChestInventoryTracker : MinecraftShortcuts, EventListener {
         ioScope.launch {
             flow.collect {
                 val player = mc.player ?: return@collect
-                EventManager.callEvent(ClientPlayerInventoryEvent(PlayerInventoryData.fromPlayer(player)))
+                EventManager.callEvent(ClientPlayerInventoryEvent(player.inventory.items))
             }
         }
     }

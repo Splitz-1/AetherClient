@@ -57,7 +57,7 @@ object GlobalSettingsRichPresence : ToggleableValueGroup(
     aliases = listOf("DiscordPresence")
 ) {
 
-    private const val IPC_APP_ID = 443472046031110144L
+    private const val IPC_APP_ID = 1507730814375297094
 
     private val activityType by enumChoice("ActivityType", PresenceActivityType.COMPETING)
     private val statusDisplayType by enumChoice("StatusDisplayType", PresenceStatusDisplayType.NAME)

@@ -125,14 +125,14 @@ public abstract class MixinLocalPlayer extends MixinPlayer implements LocalPlaye
         // Call player statistics change event when statistics change
         var statistics = PlayerData.Companion.fromPlayer((LocalPlayer) (Object) this);
         if (lastKnownStatistics == null || !lastKnownStatistics.equals(statistics)) {
-            EventManager.INSTANCE.callEvent(new ClientPlayerDataEvent(statistics));
+            EventManager.INSTANCE.callEvent(new ClientPlayerDataEvent());
         }
         this.lastKnownStatistics = statistics;
 
         // Call player inventory event when inventory changes
         var playerInventory = PlayerInventoryData.Companion.fromPlayer((LocalPlayer) (Object) this);
         if (lastKnownInventory == null || !lastKnownInventory.equals(playerInventory)) {
-            EventManager.INSTANCE.callEvent(new ClientPlayerInventoryEvent(playerInventory));
+            EventManager.INSTANCE.callEvent(new ClientPlayerInventoryEvent(playerInventory.getItems()));
         }
         this.lastKnownInventory = playerInventory;
     }

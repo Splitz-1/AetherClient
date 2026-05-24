@@ -40,6 +40,9 @@ public abstract class MixinInventory implements InventoryAddition {
     @Shadow
     @Final
     public Player player;
+    @Shadow
+    @Final
+    public net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> items;
 
     /**
      * Override the original slot based on the server-side slot information.
@@ -56,5 +59,11 @@ public abstract class MixinInventory implements InventoryAddition {
     @Override
     public int liquid_bounce$getRealSelectedSlot() {
         return this.selected;
+    }
+
+    @Unique
+    @Override
+    public net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack> liquid_bounce$getItems() {
+        return this.items;
     }
 }

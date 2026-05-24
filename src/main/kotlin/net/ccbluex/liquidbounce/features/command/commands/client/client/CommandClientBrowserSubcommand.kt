@@ -19,11 +19,8 @@
 package net.ccbluex.liquidbounce.features.command.commands.client.client
 
 import net.ccbluex.liquidbounce.features.command.builder.CommandBuilder
-import net.ccbluex.liquidbounce.features.command.builder.ParameterBuilder
-import net.ccbluex.liquidbounce.integration.screen.impl.InternetExplorerScreen
 import net.ccbluex.liquidbounce.utils.client.chat
-import net.ccbluex.liquidbounce.utils.client.mc
-import net.ccbluex.liquidbounce.utils.client.regular
+import net.ccbluex.liquidbounce.utils.client.markAsError
 
 object CommandClientBrowserSubcommand {
     fun browserCommand() = CommandBuilder.begin("browser")
@@ -32,14 +29,7 @@ object CommandClientBrowserSubcommand {
         .build()
 
     private fun openSubcommand() = CommandBuilder.begin("open")
-        .parameter(
-            ParameterBuilder.begin<String>("name")
-                .verifiedBy(ParameterBuilder.STRING_VALIDATOR).required()
-                .build()
-        ).handler {
-            chat(regular("Opening browser..."))
-            mc.schedule {
-                mc.setScreen(InternetExplorerScreen(args[0] as String))
-            }
+        .handler {
+            chat(markAsError("Browser integration is not available."))
         }.build()
 }

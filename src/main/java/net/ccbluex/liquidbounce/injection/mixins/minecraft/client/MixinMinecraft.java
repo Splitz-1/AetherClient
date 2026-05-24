@@ -204,11 +204,12 @@ public abstract class MixinMinecraft {
         }
 
         // For debugging purposes, will be removed until we have a stable release
+        // Browser backend integration is disabled in this build
         var backend = BrowserBackendManager.INSTANCE.getBackend();
-        if (backend != null && backend.isInitialized() && backend.getAccelerationFlags().isSupported()) {
+        if (backend != null && !backend.equalsIgnoreCase("none")) {
             var accelerated = GlobalBrowserSettings.INSTANCE.getAccelerated();
 
-            if (accelerated != null && accelerated.get()) {
+            if (accelerated) {
                 titleBuilder.append(" | Accelerated Paint is ON");
                 // Hotkey only works when not in-game
                 if (this.level == null && this.player == null) {

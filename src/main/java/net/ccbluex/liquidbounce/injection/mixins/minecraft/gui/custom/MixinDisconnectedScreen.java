@@ -19,67 +19,14 @@
 
 package net.ccbluex.liquidbounce.injection.mixins.minecraft.gui.custom;
 
-import net.ccbluex.liquidbounce.features.misc.HideAppearance;
 import net.ccbluex.liquidbounce.injection.mixins.minecraft.gui.MixinScreen;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * Vanilla disconnected screen — custom extra quit button removed.
+ */
 @Mixin(DisconnectedScreen.class)
 public abstract class MixinDisconnectedScreen extends MixinScreen {
-
-    @Shadow
-    @Final
-    private static Component TO_TITLE;
-
-    @Shadow
-    @Final
-    private Component buttonText;
-
-    @Shadow
-    @Final
-    private Screen parent;
-
-    @Unique
-    private Button disconnectButton;
-
-    @Inject(method = "init", at = @At("HEAD"))
-    private void injectButtons(final CallbackInfo callback) {
-        if (HideAppearance.INSTANCE.isHidingNow()) {
-            return;
-        }
-
-        /*
-         * Add second quit button in-case the first one is being covered by the multiplayer message
-         * This technique is used by many servers or anti-cheats to prevent players from quitting
-         * out of the game when they are banned
-         */
-        int x = this.width - 140;
-        int y = this.height - 30;
-        disconnectButton = (this.minecraft.allowsMultiplayer() ?
-                Button.builder(this.buttonText, button -> this.minecraft.setScreen(this.parent)) :
-                Button.builder(TO_TITLE, button -> this.minecraft.setScreen(new TitleScreen()))
-        ).bounds(x, y, 120, 20).build();
-        addRenderableWidget(disconnectButton);
-    }
-
-    @Inject(method = "repositionElements", at = @At("HEAD"))
-    private void moveButtons(final CallbackInfo callback) {
-        if (disconnectButton != null) {
-            // fixes button position
-            int x = this.width - 140;
-            int y = this.height - 30;
-            disconnectButton.setPosition(x, y);
-        }
-    }
 
 }

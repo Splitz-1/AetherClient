@@ -28,7 +28,15 @@ interface InventoryAddition {
      * @return the actual selected slot without any modification by [net.ccbluex.liquidbounce.utils.client.SilentHotbar]
      */
     fun `liquid_bounce$getRealSelectedSlot`(): Int
+
+    /**
+     * @return the items list from the inventory
+     */
+    fun `liquid_bounce$getItems`(): net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack>
 }
 
 inline val Inventory.realSelectedSlot: Int
     get() = (this as InventoryAddition).`liquid_bounce$getRealSelectedSlot`()
+
+inline val Inventory.items: net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack>
+    get() = (this as InventoryAddition).`liquid_bounce$getItems`()

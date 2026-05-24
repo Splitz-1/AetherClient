@@ -19,31 +19,14 @@
 
 package net.ccbluex.liquidbounce.injection.mixins.minecraft.gui.custom;
 
-import net.ccbluex.liquidbounce.features.misc.HideAppearance;
 import net.ccbluex.liquidbounce.injection.mixins.minecraft.gui.MixinScreen;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
-import net.minecraft.network.chat.CommonComponents;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+/**
+ * Vanilla level loading screen — custom proceed button removed.
+ */
 @Mixin(LevelLoadingScreen.class)
 public abstract class MixinLevelLoadingScreen extends MixinScreen {
-
-    @Override
-    protected void init(CallbackInfo ci) {
-        super.init(ci);
-
-        if (HideAppearance.INSTANCE.isHidingNow()) {
-            return;
-        }
-
-        Button quitButton = Button.builder(CommonComponents.GUI_PROCEED, button -> this.minecraft.setScreen(null))
-            .pos(this.width / 2 - 100, this.height / 2 + 50)
-            .size(200, 20)
-            .build();
-
-        addRenderableWidget(quitButton);
-    }
 
 }

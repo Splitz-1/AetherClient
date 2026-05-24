@@ -19,24 +19,4 @@
 
 package net.ccbluex.liquidbounce.config.gson.serializer
 
-import com.google.gson.JsonObject
-import com.google.gson.JsonSerializationContext
-import com.google.gson.JsonSerializer
-import net.ccbluex.liquidbounce.config.gson.serializer.ValueGroupSerializer.Companion.serializeReadOnly
-import net.ccbluex.liquidbounce.integration.theme.Theme
-import java.lang.reflect.Type
-
-object ReadOnlyThemeSerializer : JsonSerializer<Theme> {
-
-    override fun serialize(
-        src: Theme,
-        typeOfSrc: Type,
-        context: JsonSerializationContext
-    ) = JsonObject().apply {
-        addProperty("name", src.metadata.name)
-        addProperty("id", src.metadata.id)
-        add("colors", serializeReadOnly(src.colors, context))
-        add("settings", serializeReadOnly(src.settings, context))
-    }
-
-}
+// ReadOnlyThemeSerializer removed — Theme integration library no longer present.

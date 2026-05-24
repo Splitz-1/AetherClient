@@ -1,0 +1,61 @@
+{
+  "id": "liquidbounce",
+  "name": "Aether",
+  "version": "0.1.0",
+  "authors": ["AetherDev"],
+  "colors": {
+    "Accent": "#7eb8f7",
+    "Tint": "#080c14"
+  },
+  "screens": [
+    "clickgui",
+    "proxymanager",
+    "altmanager"
+  ],
+  "overlays": [
+    "hud",
+    "inventory",
+    "container",
+    "disconnected",
+    "browser"
+  ],
+  "components": [
+    "Watermark",
+    "TabGui",
+    "ArrayList",
+    "Notifications",
+    "Hotbar",
+    "Scoreboard",
+    "ArmorItems",
+    "InventoryStatistics",
+    "Inventory",
+    "CraftingInventory",
+    "EnderChestInventory",
+    "TargetHud",
+    "BlockCounter",
+    "Effects",
+    "Keystrokes",
+    "Taco",
+    "Image",
+    "Text",
+    "KeyBinds"
+  ],
+  "fonts": [
+    "Inter-Black.ttf",
+    "Inter-Bold.ttf",
+    "Inter-ExtraBold.ttf",
+    "Inter-ExtraLight.ttf",
+    "Inter-Light.ttf",
+    "Inter-Medium.ttf",
+    "Inter-Regular.ttf",
+    "Inter-SemiBold.ttf",
+    "Inter-Thin.ttf"
+  ],
+  "backgrounds": [
+    {
+      "name": "background",
+      "types": ["frag", "png"]
+    }
+  ],
+  "values": []
+}

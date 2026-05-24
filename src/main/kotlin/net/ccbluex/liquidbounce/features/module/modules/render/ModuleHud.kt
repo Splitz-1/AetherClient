@@ -22,26 +22,14 @@ import net.ccbluex.liquidbounce.config.ConfigSystem
 import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.config.types.group.ValueGroup
 import net.ccbluex.liquidbounce.event.EventManager
-import net.ccbluex.liquidbounce.event.events.BrowserReadyEvent
 import net.ccbluex.liquidbounce.event.events.DisconnectEvent
 import net.ccbluex.liquidbounce.event.events.ScreenEvent
 import net.ccbluex.liquidbounce.event.events.SpaceSeperatedNamesChangeEvent
 import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.misc.HideAppearance.isDestructed
-import net.ccbluex.liquidbounce.features.misc.HideAppearance.isHidingNow
 import net.ccbluex.liquidbounce.features.module.ClientModule
 import net.ccbluex.liquidbounce.features.module.ModuleCategories
 import net.ccbluex.liquidbounce.features.module.modules.render.ModuleHud.themes
-import net.ccbluex.liquidbounce.integration.backend.browser.BrowserSettings
-import net.ccbluex.liquidbounce.integration.screen.CustomScreenType
-import net.ccbluex.liquidbounce.integration.screen.impl.CustomOverlay
-import net.ccbluex.liquidbounce.integration.theme.ThemeManager
-import net.ccbluex.liquidbounce.integration.theme.component.components.minimap.MinimapHudComponent
-import net.ccbluex.liquidbounce.utils.client.chat
-import net.ccbluex.liquidbounce.utils.client.inGame
-import net.ccbluex.liquidbounce.utils.client.markAsError
-import net.minecraft.client.gui.screens.DisconnectedScreen
-import net.minecraft.client.gui.screens.LevelLoadingScreen
 
 /**
  * Module HUD
@@ -55,14 +43,6 @@ object ModuleHud : ClientModule("HUD", ModuleCategories.RENDER, state = true, hi
         get() = this.enabled && !isDestructed
     override val baseKey: String
         get() = "${ConfigSystem.KEY_PREFIX}.module.hud"
-
-    private val isVisible: Boolean
-        get() = !isHidingNow && inGame
-
-    private var overlay = CustomOverlay(
-        screenType = CustomScreenType.HUD,
-        browserSettings = BrowserSettings(60, ::reopen)
-    )
 
     init {
         tree(Blur)
@@ -86,9 +66,7 @@ object ModuleHud : ClientModule("HUD", ModuleCategories.RENDER, state = true, hi
 
     val themes = tree(ValueGroup("Themes"))
 
-    val components = tree(ValueGroup("AdditionalComponents")).apply {
-        tree(MinimapHudComponent)
-    }
+    val components = tree(ValueGroup("AdditionalComponents"))
 
     /**
      * Updates [themes] content
@@ -98,54 +76,31 @@ object ModuleHud : ClientModule("HUD", ModuleCategories.RENDER, state = true, hi
         themes.inner.filterIsInstance<ValueGroup>().forEach {
             themes.drop(it)
         }
-        for (theme in ThemeManager.themes) {
-            themes.tree(theme.settings)
-        }
+        // ThemeManager integration removed
         themes.walkInit()
         themes.walkKeyPath()
     }
 
     override fun onEnabled() {
-        if (isHidingNow) {
-            chat(markAsError(message("hidingAppearance")))
-        }
-
-        if (isVisible) {
-            overlay.open()
-        }
+        // Custom HUD overlay disabled
     }
 
     override fun onDisabled() {
-        overlay.close()
-    }
-
-    @Suppress("unused")
-    private val browserReadyHandler = handler<BrowserReadyEvent> { event ->
-        tree(overlay.browserSettings)
+        // Custom HUD overlay disabled
     }
 
     @Suppress("unused")
     private val screenHandler = handler<ScreenEvent> { event ->
-        // Close the tab when the HUD is not running, is hiding now, or the player is not in-game
-        if (!enabled || !isVisible) {
-            overlay.close()
-            return@handler
-        }
-
-        // Otherwise, open the tab and set its visibility
-        overlay.visible = event.screen !is DisconnectedScreen && event.screen !is LevelLoadingScreen
+        // Custom HUD overlay disabled — do nothing
     }
 
     @Suppress("unused")
     private val disconnectHandler = handler<DisconnectEvent> {
-        overlay.close()
+        // Custom HUD overlay disabled — do nothing
     }
 
     fun reopen() {
-        overlay.close()
-        if (enabled && isVisible) {
-            overlay.open()
-        }
+        // Custom HUD overlay disabled
     }
 
 }

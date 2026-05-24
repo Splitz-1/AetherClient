@@ -19,25 +19,4 @@
 
 package net.ccbluex.liquidbounce.config.gson.serializer
 
-import com.google.gson.JsonObject
-import com.google.gson.JsonSerializationContext
-import com.google.gson.JsonSerializer
-import net.ccbluex.liquidbounce.config.gson.serializer.ValueGroupSerializer.Companion.serializeReadOnly
-import net.ccbluex.liquidbounce.integration.theme.component.HudComponent
-import java.lang.reflect.Type
-
-object ReadOnlyComponentSerializer : JsonSerializer<HudComponent> {
-
-    override fun serialize(
-        src: HudComponent,
-        typeOfSrc: Type,
-        context: JsonSerializationContext
-    ) = JsonObject().apply {
-        addProperty("name", src.name)
-        addProperty("id", src.id.toString())
-        add("settings", serializeReadOnly(src, context))
-    }
-
-
-
-}
+// ReadOnlyComponentSerializer removed — HudComponent integration library no longer present.

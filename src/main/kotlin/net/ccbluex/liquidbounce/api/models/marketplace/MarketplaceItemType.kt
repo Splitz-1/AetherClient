@@ -20,7 +20,6 @@ package net.ccbluex.liquidbounce.api.models.marketplace
 
 import com.google.gson.annotations.SerializedName
 import net.ccbluex.liquidbounce.config.types.list.Tagged
-import net.ccbluex.liquidbounce.integration.theme.ThemeManager
 import net.ccbluex.liquidbounce.script.ScriptManager
 
 enum class MarketplaceItemType(
@@ -38,7 +37,6 @@ enum class MarketplaceItemType(
     OTHER("Other", false, false);
 
     suspend fun reload() = when (this) {
-        THEME -> ThemeManager.load()
         SCRIPT -> ScriptManager.reload()
         else -> { }
     }
